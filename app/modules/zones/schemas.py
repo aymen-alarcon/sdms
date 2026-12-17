@@ -8,7 +8,7 @@ class ZoneUpdate(BaseModel):
     nom: str
     code_postal: str
 
-class ZoneDelete(BaseModel):
+class ZoneResponse(BaseModel):
     nom: str
     code_postal: str
 

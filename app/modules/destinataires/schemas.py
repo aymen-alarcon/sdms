@@ -12,7 +12,7 @@ class DestinatairesUpdate(BaseModel):
     telephone: int
     adress: str
 
-class DestinatairesDelete(BaseModel):
+class DestinatairesResponse(BaseModel):
     nom: str
     prenom: str
     telephone: int

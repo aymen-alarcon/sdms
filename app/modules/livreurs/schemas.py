@@ -8,7 +8,7 @@ class LivreurUpdate(BaseModel):
     nom: str
     code_postal: str
 
-class LivreurDelete(BaseModel):
+class LivreurResponse(BaseModel):
     nom: str
     code_postal: str
 
