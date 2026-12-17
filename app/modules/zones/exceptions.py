@@ -1,0 +1,2 @@
+class ZoneNotFoundException(Exception):
+    pass

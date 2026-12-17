@@ -1,0 +1,2 @@
+class DestinataireNotFoundException(Exception):
+    pass

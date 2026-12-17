@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String
 from app.core.database import Base
-
+from sqlalchemy.orm import relationship
 
 class Client(Base):
     __tablename__ = "clients"
@@ -10,3 +10,5 @@ class Client(Base):
     email = Column(String(255), unique=True)
     telephone = Column(String(30))
     adresse = Column(String(255))
+
+    colis = relationship("Colis", back_populates="client")

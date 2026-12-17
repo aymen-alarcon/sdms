@@ -10,11 +10,11 @@ class ClientCreate(BaseModel):
 
 
 class ClientUpdate(BaseModel):
-    nom: str | None = None
-    prenom: str | None = None
-    email: str | None = None
-    telephone: str | None = None
-    adresse: str | None = None
+    nom: str
+    prenom: str
+    email: str
+    telephone: str
+    adresse: str
 
 
 class ClientResponse(BaseModel):

@@ -1,0 +1,2 @@
+class LivreurNotFoundException(Exception):
+    pass

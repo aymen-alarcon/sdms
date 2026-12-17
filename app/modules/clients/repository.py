@@ -3,7 +3,6 @@ from app.modules.clients.models import Client
 
 
 class ClientRepository:
-
     def __init__(self, db: Session):
         self.db = db
 
