@@ -1,11 +1,11 @@
-from app.modules.zones.service import ZoneService
+from app.modules.zones.service import zoneService
 from app.modules.zones.repository import ZoneRepository
 from app.modules.zones.models import Zone
 from app.modules.zones.schemas import ZoneCreate, ZoneUpdate
 from app.modules.zones.mapper import to_response
 from app.modules.zones.exceptions import ZoneNotFoundException
 
-class ZoneServiceImpl(ZoneService):
+class ZoneServiceImpl(zoneService):
 
     def __init__(self, repository: ZoneRepository):
         self.repository = repository

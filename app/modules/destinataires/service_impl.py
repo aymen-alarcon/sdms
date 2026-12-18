@@ -1,7 +1,7 @@
 from app.modules.destinataires.service import DestinataireService
 from app.modules.destinataires.repository import DestinataireRepository
 from app.modules.destinataires.models import Destinataire
-from app.modules.destinataires.schemas import DestinataireCreate, DestinataireUpdate
+from app.modules.destinataires.schemas import DestinatairesCreate, DestinatairesUpdate
 from app.modules.destinataires.mapper import to_response
 from app.modules.destinataires.exceptions import DestinataireNotFoundException
 
@@ -11,7 +11,7 @@ class DestinataireServiceImpl(DestinataireService):
     def __init__(self, repository: DestinataireRepository):
         self.repository = repository
 
-    def create(self, data: DestinataireCreate):
+    def create(self, data: DestinatairesCreate):
         destinataire = Destinataire(
             nom = data.nom,
             prenom = data.prenom,
@@ -41,7 +41,7 @@ class DestinataireServiceImpl(DestinataireService):
 
         return to_response(destinataire)
 
-    def update(self, destinataire_id, data: DestinataireUpdate):
+    def update(self, destinataire_id, data: DestinatairesUpdate):
         destinataire = self.repository.get_by_id(destinataire_id)
 
         if destinataire is None:

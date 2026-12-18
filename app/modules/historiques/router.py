@@ -21,14 +21,14 @@ def create_client(
 
 
 @router.get("/", response_model=list[ClientResponse])
-def get_clients(
+def get_all_clients(
     service: ClientService = Depends(get_client_service)
 ):
     return service.get_all()
 
 
 @router.get("/{client_id}", response_model=ClientResponse)
-def get_client(
+def get_client_by_id(
     client_id: int,
     service: ClientService = Depends(get_client_service)
 ):

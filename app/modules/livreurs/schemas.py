@@ -2,14 +2,20 @@ from pydantic import BaseModel, ConfigDict
 
 class LivreurCreate(BaseModel):
     nom: str
-    code_postal: str
-
+    prenom: str
+    telephone: str
+    zone_id: int
+    
 class LivreurUpdate(BaseModel):
     nom: str
-    code_postal: str
+    prenom: str
+    telephone: str
+    zone_id: int
 
 class LivreurResponse(BaseModel):
     nom: str
-    code_postal: str
+    prenom: str
+    telephone: str
+    zone_id: int
 
 model_config = ConfigDict(from_attributes=True)

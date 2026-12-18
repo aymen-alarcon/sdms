@@ -3,6 +3,7 @@ from app.modules.clients.schemas import ClientResponse
 
 
 def to_response(client: Client):
+    
     return ClientResponse(
         id=client.id,
         nom=client.nom,
