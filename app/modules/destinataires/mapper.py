@@ -6,7 +6,6 @@ def to_response(destinataire: Destinataire):
         id=destinataire.id,
         nom=destinataire.nom,
         prenom=destinataire.prenom,
-        email=destinataire.email,
         telephone=destinataire.telephone,
         adresse=destinataire.adresse
     )

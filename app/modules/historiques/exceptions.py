@@ -1,6 +1,10 @@
-class ClientNotFoundException(Exception):
+class HistoriqueNotFoundException(Exception):
     pass
 
 
-class EmailAlreadyExistsException(Exception):
+class ColisNotFoundForHistoriqueException(Exception):
+    pass
+
+
+class InvalidStatutTransitionException(Exception):
     pass

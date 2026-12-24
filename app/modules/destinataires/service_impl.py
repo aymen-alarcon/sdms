@@ -13,10 +13,11 @@ class DestinataireServiceImpl(DestinataireService):
 
     def create(self, data: DestinatairesCreate):
         destinataire = Destinataire(
+            id = data.id,
             nom = data.nom,
             prenom = data.prenom,
             telephone = data.telephone,
-            adress = data.adress
+            adresse = data.adresse
         )
 
         self.repository.create(destinataire)

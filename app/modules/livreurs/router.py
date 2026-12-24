@@ -18,7 +18,7 @@ def create_livreur(data: LivreurCreate, service: LivreurService = Depends(get_li
 def update_livreur(client_id: int, data: LivreurUpdate, service:LivreurService = Depends(get_livreur_service)):
     return service.update(client_id, data)
 
-@router.get("/{client_id}", response_model=LivreurResponse, status_code=201)
+@router.get("/{client_id}", response_model=list[LivreurResponse], status_code=201)
 def get_Livreur_by_id(client_id: int, service:LivreurService = Depends(get_livreur_service)):
     return service.get_by_id(client_id)
 

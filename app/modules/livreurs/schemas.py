@@ -7,12 +7,14 @@ class LivreurCreate(BaseModel):
     zone_id: int
     
 class LivreurUpdate(BaseModel):
+    id: int
     nom: str
     prenom: str
     telephone: str
     zone_id: int
 
 class LivreurResponse(BaseModel):
+    id: int
     nom: str
     prenom: str
     telephone: str

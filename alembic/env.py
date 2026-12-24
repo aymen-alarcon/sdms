@@ -26,6 +26,7 @@ from app.modules.livreurs.models import Livreur
 from app.modules.destinataires.models import Destinataire
 from app.modules.colis.models import Colis
 from app.modules.historiques.models import HistoriqueStatut
+from app.modules.utilisateurs.models import Utilisateur, RoleUtilisateur
 
 target_metadata = Base.metadata
 

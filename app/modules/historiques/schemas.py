@@ -1,28 +1,21 @@
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict
+from app.modules.colis.enum import StatutColis
 
 
-class ClientCreate(BaseModel):
-    nom: str
-    prenom: str
-    email: str
-    telephone: str
-    adresse: str
+class HistoriqueCreate(BaseModel):
+    colis_id: int
+    ancien_statut: StatutColis | None = None
+    nouveau_statut: StatutColis
+    commentaire: str | None = None
 
 
-class ClientUpdate(BaseModel):
-    nom: str | None = None
-    prenom: str | None = None
-    email: str | None = None
-    telephone: str | None = None
-    adresse: str | None = None
-
-
-class ClientResponse(BaseModel):
+class HistoriqueResponse(BaseModel):
     id: int
-    nom: str
-    prenom: str
-    email: str
-    telephone: str
-    adresse: str
+    colis_id: int
+    ancien_statut: StatutColis | None = None
+    nouveau_statut: StatutColis
+    commentaire: str | None = None
+    date_changement: datetime
 
     model_config = ConfigDict(from_attributes=True)

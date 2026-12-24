@@ -1,91 +1,53 @@
-from app.modules.clients.service import ClientService
-from app.modules.clients.repository import ClientRepository
-from app.modules.clients.models import Client
-from app.modules.clients.schemas import ClientCreate, ClientUpdate
-from app.modules.clients.mapper import to_response
-from app.modules.clients.exceptions import (
-    ClientNotFoundException,
-    EmailAlreadyExistsException
+from app.modules.historiques.service import HistoriqueService
+from app.modules.historiques.repository import HistoriqueRepository
+from app.modules.historiques.models import HistoriqueStatut
+from app.modules.historiques.schemas import HistoriqueCreate
+from app.modules.historiques.mapper import to_response
+from app.modules.historiques.exceptions import (
+    HistoriqueNotFoundException,
+    ColisNotFoundForHistoriqueException,
+    InvalidStatutTransitionException,
 )
+from app.modules.colis.models import Colis
 
 
-class ClientServiceImpl(ClientService):
+class HistoriqueServiceImpl(HistoriqueService):
 
-    def __init__(self, repository: ClientRepository):
+    def __init__(self, repository: HistoriqueRepository):
         self.repository = repository
 
-    def create(self, data: ClientCreate):
-        existing = self.repository.get_by_email(data.email)
+    def create(self, data: HistoriqueCreate):
+        colis = self.repository.db.query(Colis).filter(Colis.id == data.colis_id).first()
+        if colis is None:
+            raise ColisNotFoundForHistoriqueException(f"Colis with id {data.colis_id} not found")
 
-        if existing:
-            raise EmailAlreadyExistsException("Email already exists")
+        if data.ancien_statut is not None and data.ancien_statut == data.nouveau_statut:
+            raise InvalidStatutTransitionException(f"New status '{data.nouveau_statut}' must be different from previous status")
 
-        client = Client(
-            nom=data.nom,
-            prenom=data.prenom,
-            email=data.email,
-            telephone=data.telephone,
-            adresse=data.adresse
+        historique = HistoriqueStatut(
+            colis_id=data.colis_id,
+            ancien_statut=data.ancien_statut,
+            nouveau_statut=data.nouveau_statut,
+            commentaire=data.commentaire,
         )
 
-        self.repository.create(client)
+        self.repository.create(historique)
         self.repository.db.commit()
 
-        return to_response(client)
+        return to_response(historique)
 
     def get_all(self):
-        clients = self.repository.get_all()
-        result = []
+        historiques = self.repository.get_all()
+        return [to_response(historique) for historique in historiques]
 
-        for client in clients:
-            result.append(to_response(client))
+    def get_by_id(self, historique_id: int):
+        historique = self.repository.get_by_id(historique_id)
 
-        return result
+        if historique is None:
+            raise HistoriqueNotFoundException("Historique not found")
 
-    def get_by_id(self, client_id: int):
-        client = self.repository.get_by_id(client_id)
+        return to_response(historique)
 
-        if client is None:
-            raise ClientNotFoundException("Client not found")
-
-        return to_response(client)
-
-    def update(self, client_id: int, data: ClientUpdate):
-        client = self.repository.get_by_id(client_id)
-
-        if client is None:
-            raise ClientNotFoundException("Client not found")
-
-        if data.email is not None:
-            existing = self.repository.get_by_email(data.email)
-
-            if existing and existing.id != client_id:
-                raise EmailAlreadyExistsException("Email already exists")
-
-            client.email = data.email
-
-        if data.nom is not None:
-            client.nom = data.nom
-
-        if data.prenom is not None:
-            client.prenom = data.prenom
-
-        if data.telephone is not None:
-            client.telephone = data.telephone
-
-        if data.adresse is not None:
-            client.adresse = data.adresse
-
-        self.repository.update(client)
-        self.repository.db.commit()
-
-        return to_response(client)
-
-    def delete(self, client_id: int):
-        client = self.repository.get_by_id(client_id)
-
-        if client is None:
-            raise ClientNotFoundException("Client not found")
-
-        self.repository.delete(client)
-        self.repository.db.commit()
+    def get_by_colis_id(self, colis_id: int):
+        historiques = self.repository.get_by_colis_id(colis_id)
+        return [to_response(historique) for historique in historiques]

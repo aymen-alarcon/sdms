@@ -3,25 +3,33 @@ from app.modules.livreurs.repository import LivreurRepository
 from app.modules.livreurs.models import Livreur
 from app.modules.livreurs.schemas import LivreurCreate, LivreurUpdate
 from app.modules.livreurs.mapper import to_response
-from app.modules.livreurs.exceptions import LivreurNotFoundException
+from app.modules.zones.repository import ZoneRepository
+from app.modules.livreurs.exceptions import (LivreurNotFoundException, ZoneNotFoundException)
 
 class LivreurServiceImpl(LivreurService):
 
     def __init__(self, repository: LivreurRepository):
         self.repository = repository
+        self.zone_repository = ZoneRepository(repository.db)
 
     def create(self, data: LivreurCreate):
+        zone = self.zone_repository.get_by_id(data.zone_id)
+
+        if zone is None:
+            raise ZoneNotFoundException("Zone not found")
+
         livreur = Livreur(
-            nom = data.nom,
-            prenom = data.prenom,
-            telephone = data.telephone
+            nom=data.nom,
+            prenom=data.prenom,
+            telephone=data.telephone,
+            zone_id=data.zone_id
         )
 
-        self.repository.db.create(livreur)
+        self.repository.create(livreur)
         self.repository.db.commit()
 
         return to_response(livreur)
-
+    
     def get_all(self):
         livreurs = self.repository.get_all()
         results = []
@@ -46,13 +54,13 @@ class LivreurServiceImpl(LivreurService):
             raise LivreurNotFoundException("livreur not found")
 
         if data.nom is not None:
-            livreur.nom == data.nom
+            livreur.nom = data.nom
 
         if data.prenom is not None:
-            livreur.prenom == data.prenom
+            livreur.prenom = data.prenom
 
         if data.telephone is not None:
-            livreur.telephone == data.telephone
+            livreur.telephone = data.telephone
 
         self.repository.update(livreur)
         self.repository.db.commit()

@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from app.modules.livreurs.models import Livreur
 
 class LivreurRepository:
-    def __init__(self, db=Session):
+    def __init__(self, db: Session):
         self.db = db
 
     def create(self, livreur: Livreur):

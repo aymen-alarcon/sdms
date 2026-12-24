@@ -1,52 +1,41 @@
 from fastapi import APIRouter, Depends
 
-from app.modules.clients.schemas import (
-    ClientCreate,
-    ClientUpdate,
-    ClientResponse
+from app.modules.historiques.schemas import (
+    HistoriqueCreate,
+    HistoriqueResponse,
 )
-from app.modules.clients.service import ClientService
-from app.modules.clients.dependencies import get_client_service
+from app.modules.historiques.service import HistoriqueService
+from app.modules.historiques.dependencies import get_historique_service
+
+router = APIRouter(prefix="/historiques", tags=["Historiques"])
 
 
-router = APIRouter(prefix="/clients", tags=["Clients"])
-
-
-@router.post("/", response_model=ClientResponse, status_code=201)
-def create_client(
-    data: ClientCreate,
-    service: ClientService = Depends(get_client_service)
+@router.post("/", response_model=HistoriqueResponse, status_code=201)
+def create_historique(
+    data: HistoriqueCreate,
+    service: HistoriqueService = Depends(get_historique_service),
 ):
     return service.create(data)
 
 
-@router.get("/", response_model=list[ClientResponse])
-def get_all_clients(
-    service: ClientService = Depends(get_client_service)
+@router.get("/", response_model=list[HistoriqueResponse], status_code=200)
+def get_all_historiques(
+    service: HistoriqueService = Depends(get_historique_service),
 ):
     return service.get_all()
 
 
-@router.get("/{client_id}", response_model=ClientResponse)
-def get_client_by_id(
-    client_id: int,
-    service: ClientService = Depends(get_client_service)
+@router.get("/{id}", response_model=HistoriqueResponse, status_code=200)
+def get_historique_by_id(
+    id: int,
+    service: HistoriqueService = Depends(get_historique_service),
 ):
-    return service.get_by_id(client_id)
+    return service.get_by_id(id)
 
 
-@router.patch("/{client_id}", response_model=ClientResponse)
-def update_client(
-    client_id: int,
-    data: ClientUpdate,
-    service: ClientService = Depends(get_client_service)
+@router.get("/colis/{colis_id}", response_model=list[HistoriqueResponse], status_code=200)
+def get_historiques_by_colis_id(
+    colis_id: int,
+    service: HistoriqueService = Depends(get_historique_service),
 ):
-    return service.update(client_id, data)
-
-
-@router.delete("/{client_id}", status_code=204)
-def delete_client(
-    client_id: int,
-    service: ClientService = Depends(get_client_service)
-):
-    service.delete(client_id)
+    return service.get_by_colis_id(colis_id)

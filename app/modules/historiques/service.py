@@ -1,11 +1,11 @@
 from abc import ABC, abstractmethod
-from app.modules.clients.schemas import ClientCreate, ClientUpdate
+from app.modules.historiques.schemas import HistoriqueCreate
 
 
-class ClientService(ABC):
+class HistoriqueService(ABC):
 
     @abstractmethod
-    def create(self, data: ClientCreate):
+    def create(self, data: HistoriqueCreate):
         pass
 
     @abstractmethod
@@ -13,13 +13,9 @@ class ClientService(ABC):
         pass
 
     @abstractmethod
-    def get_by_id(self, client_id: int):
+    def get_by_id(self, historique_id: int):
         pass
 
     @abstractmethod
-    def update(self, client_id: int, data: ClientUpdate):
-        pass
-
-    @abstractmethod
-    def delete(self, client_id: int):
+    def get_by_colis_id(self, colis_id: int):
         pass

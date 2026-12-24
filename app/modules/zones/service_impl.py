@@ -12,11 +12,12 @@ class ZoneServiceImpl(zoneService):
 
     def create(self, data=ZoneCreate):
         zone = Zone(
+            id = data.id,
             nom = data.nom,
             code_postal = data.code_postal
         )
 
-        self.repository.db.create(zone)
+        self.repository.create(zone)
         self.repository.db.commit()
 
         return to_response(zone)

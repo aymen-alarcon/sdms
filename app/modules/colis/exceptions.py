@@ -9,3 +9,6 @@ class ClientNotFoundException(Exception):
 
 class ZoneNotFoundException(Exception):
     pass 
+
+class DestinataireNotFoundException(Exception):
+    pass
