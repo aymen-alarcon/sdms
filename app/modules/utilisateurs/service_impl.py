@@ -25,7 +25,6 @@ def get_secret_key() -> str:
         raise RuntimeError("Configurez JWT_SECRET_KEY avec une clé aléatoire d'au moins 32 octets.")
     return secret
 
-
 class UtilisateurServiceImpl(UtilisateurService):
     def __init__(self, repository: UtilisateurRepository):
         self.repository = repository
@@ -65,37 +64,30 @@ class UtilisateurServiceImpl(UtilisateurService):
 
     def login(self, data: UtilisateurLogin):
         email = data.email.strip().lower()
+        password = data.password.get_secret_value().encode("utf-8")
+
         utilisateur = self.repository.get_by_email(email)
 
-        password = data.password.get_secret_value().encode("utf-8")
-        if not password or len(password) > 72 or b"\x00" in password:
-            raise InvalidCredentialsException("Identifiants ou jeton invalides.")
+        if utilisateur is None:
+            raise InvalidCredentialsException("Identifiants invalides.")
 
-        stored_hash = (
-            utilisateur.password_hash.encode("utf-8")
-            if utilisateur is not None else bcrypt.hashpw(b"dummy-not-a-real-account", bcrypt.gensalt(rounds=12))
-        )
-
-        try:
-            password_valid = bcrypt.checkpw(password, stored_hash)
-        except ValueError:
-            raise InvalidCredentialsException("Identifiants ou jeton invalides.") from None
-
-        if utilisateur is None or not password_valid:
-            raise InvalidCredentialsException("Identifiants ou jeton invalides.")
+        if not bcrypt.checkpw(password, utilisateur.password_hash.encode("utf-8")):
+            raise InvalidCredentialsException("Identifiants invalides.")
 
         now = datetime.now(timezone.utc)
+
         payload = {
             "sub": str(utilisateur.id),
             "iat": now,
             "exp": now + timedelta(minutes=30),
             "iss": "smart-delivery",
-            "aud": "smart-delivery-api",
+            "aud": "smart-delivery-api"
         }
 
         token = jwt.encode(payload, get_secret_key(), algorithm="HS256")
-        return TokenResponse(access_token=token)
 
+        return TokenResponse(access_token=token)
+    
     def get_current_user(self, token: str) -> UtilisateurResponse:
         secret = get_secret_key()
         try:

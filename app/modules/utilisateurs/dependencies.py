@@ -1,7 +1,6 @@
 from fastapi import Depends
-from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
-
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from app.core.database import get_db
 from app.modules.utilisateurs.exceptions import AccessDeniedException
 from app.modules.utilisateurs.models import RoleUtilisateur
@@ -11,16 +10,17 @@ from app.modules.utilisateurs.service import UtilisateurService
 from app.modules.utilisateurs.service_impl import UtilisateurServiceImpl
 
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="utilisateurs/login")
-
+bearer_scheme = HTTPBearer()
 
 def get_utilisateur_service(db: Session = Depends(get_db)):
     repository = UtilisateurRepository(db)
     return UtilisateurServiceImpl(repository)
 
+def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme), service: UtilisateurService = Depends(get_utilisateur_service)):
+    if credentials is None:
+        raise AccessDeniedException()
 
-def get_current_user(token: str = Depends(oauth2_scheme), service: UtilisateurService = Depends(get_utilisateur_service)):
-    return service.get_current_user(token)
+    return service.get_current_user(credentials.credentials)
 
 def require_roles(*roles: RoleUtilisateur):
     def check_role(user: UtilisateurResponse = Depends(get_current_user)):
@@ -29,7 +29,6 @@ def require_roles(*roles: RoleUtilisateur):
         return user
 
     return check_role
-
 
 require_gestionnaire = require_roles(RoleUtilisateur.GESTIONNAIRE)
 require_livreur = require_roles(RoleUtilisateur.LIVREUR)

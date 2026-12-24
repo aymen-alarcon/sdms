@@ -37,3 +37,7 @@ class UtilisateurUpdate(BaseModel):
     client_id: int | None = None
 
     model_config = ConfigDict(extra="forbid")
+
+class UtilisateurLogin(BaseModel):
+    email: EmailStr
+    password: SecretStr

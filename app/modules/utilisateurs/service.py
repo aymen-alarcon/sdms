@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from app.modules.utilisateurs.schemas import (UtilisateurCreate, UtilisateurLogin, UtilisateurResponse, UtilisateurUpdate,TokenResponse)
+from app.modules.utilisateurs.schemas import (UtilisateurCreate, UtilisateurLogin, UtilisateurUpdate)
 
 class UtilisateurService(ABC):
     @abstractmethod
